@@ -1,0 +1,6 @@
+set_global_assignment -name SEARCH_PATH rtl/vendor/ikautil_sdram
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/toaplanv25/t2_sdram_la.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/vendor/ikautil_sdram/ikautil_sdram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/toaplanv25/toaplan_rom_slot.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/toaplanv25/toaplan_gfx_slot.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/toaplanv25/toaplan_sdram.sv

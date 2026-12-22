@@ -1,0 +1,1 @@
+# Required by sys/pll_q17.qip; the core PLL is toaplan_clock (instance pll) in files.qip.

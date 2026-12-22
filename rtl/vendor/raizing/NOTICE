@@ -1,0 +1,13 @@
+Source attribution
+
+The bus router and address map, CPU context engine and firmware, sprite row
+producer, pixel selector and RGB converter, and text row engine are independent
+Raizing implementations under GPL-3.0-or-later. See LICENSE and the source
+headers for the applicable terms.
+
+The public MAME models consulted as behavior references credit Quench, Yochizo
+and David Haywood. Those model implementations are not included here.
+
+The IKA SDRAM controller and IKAOPM chip retain their own
+BSD-2-Clause notices. The IRQ owner, OPM adapter, palette output and text
+scanout are licensed GPL-3.0-or-later.

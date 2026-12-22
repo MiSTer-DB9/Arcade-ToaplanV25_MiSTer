@@ -1,0 +1,89 @@
+{
+  "upstream": "https://github.com/wickerwaka/nuV35 550186768c180518c76dbe1da146ffb3cc316e9a 2026-11-30T21:36:18-08:00 GPL-2.0-or-later",
+  "adaptation": "ToaplanV25 D2",
+  "files": {
+    "v35/v35_bus.sv": {
+      "upstream_sha256": "cf69ad2e0d9c15ce1f6730f823bcf612161ae8400c46e32df98ffe54b8021c50",
+      "sha256": "63f84e60c43c054fda87b2bd2f6650a7578817cab6fe9f51257be1d380d2975b",
+      "changes": [
+        "pair decision moved below its new term",
+        "every external word runs as two byte cycles",
+        "a pair's byte is driven on both lanes, so the 8-bit bus takes the lane of the cycle's A0",
+        "plain address port",
+        "the first wait state is the clock after T1",
+        "the chained-fetch decision of a two-clock fetch is taken at its grant",
+        "the write datum is driven at the end of T1",
+        "/IOSTB falls mid-T1 on an I/O cycle",
+        "/MSTB falls at the end of T1 and rises mid-T2",
+        "Wait for a pair of target bytes on the first dispatch after a qualified restart; retain other waits."
+      ]
+    },
+    "v35/v35_eu.sv": {
+      "upstream_sha256": "51fa1cd730fcd0f08fba94d872463cbf11467b577eaa6f655c1112bf167a3414",
+      "sha256": "34442bfedf32485c24e097fb35dd0a00fb9f9c66e6d3c347a25597bd24bdcabc",
+      "changes": [
+        "the EU's copy of the bus unit's on-chip test",
+        "every external word is a pair in the EU too"
+      ]
+    },
+    "v35/v35_front_pkg.sv": {
+      "upstream_sha256": "18fee9ed3ee2ad4bc2248d38ce9b1618b40f88d89c44a0f84ee5d0061131a35f",
+      "sha256": "acc9bd2416dc44952feb07bbfbd5edbc6be96af1d5fcc5fa7f42c52db3e23d95",
+      "changes": [
+        "a bus cycle is two clocks; waits go between T1 and T2"
+      ]
+    },
+    "v35/v35_loader.sv": {
+      "upstream_sha256": "3bcb3e36fad504312c1f4be07324664bb5a1cd1c304522bb5b88d229c81352aa",
+      "sha256": "50f839bdf72bf76fd59a8c64cb98320367cf1313ee557524895d206416590110",
+      "changes": [
+        "Report two available target bytes including an already released opcode."
+      ]
+    },
+    "v35/v35_queue.sv": {
+      "upstream_sha256": "4266c28fe201f17f7bc1e6e0f69eca3520521eab232dd9b1bc7cbb30ad3d8cf9",
+      "sha256": "d4b1398e40ac2e48cf62f4cbfdd36060663b7586386fafed3b22133bef1c2790",
+      "changes": [
+        "a fetch delivers one byte",
+        "the prefetch pointer advances one byte a fetch",
+        "a fetch is requested with one byte vacant",
+        "a fetch always delivers one byte",
+        "Expose a program segment change and align the simulation check with the byte-wide fetch threshold."
+      ]
+    },
+    "v35/v35_top.sv": {
+      "upstream_sha256": "85f9c9cfbd1014c751ed3d3f4d83c356c89653221436e4ab70423ad470c59c83",
+      "sha256": "10430f0338bcb944e135757a74a4b219d92c3cffeaeb30b26f2061a0b8913f29",
+      "changes": [
+        "Expose the existing state shifter freeze to synchronize board oscillator and EEPROM resume",
+        "new ports",
+        "Port T to the SFR page",
+        "plain address from the bus unit",
+        "Qualify non-contiguous branch and call restarts by opcode ownership, segment and offset."
+      ]
+    },
+    "v35/v35_udecode_tbl.svh": {
+      "upstream_sha256": "11cfe59ee85b5973e6d49603c1ffabd6b0e44ba15662463354b8c45951fb999a",
+      "sha256": "a8ab84b16332c5743f49188b57619a7f79ed9b40ace08b9d174d72ad31a0e9e9",
+      "changes": [
+        "Quartus 17.0.2 internal error (VRFX verivalue_elab.cpp 3273, \"cannot extract a ROM based on this value\") on v35_udec1 alone, at every call site (tools/q17_fn.py). The function local f is declared as a plain vector of the struct width and each positional, sized assignment pattern becomes the same concatenation; nothing else in the file changes."
+      ]
+    },
+    "v35/v35_useq.sv": {
+      "upstream_sha256": "144feaeb21c2aee2d78e3f55009f85b0ca546c018ef915fe08979d748c86ae42",
+      "sha256": "22bfd478459290b042c4fbe9e72edbf66a1629d13a85386779e7184f299371c7",
+      "changes": [
+        "microcode images are read from this tree (from the run folder in the flat board simulation)"
+      ]
+    },
+    "v35_sfr.sv": {
+      "upstream_sha256": "f72a2a6b50f2cd3e8b3bc317392262bfa8f4433193cd5283418b3b08d9b87f92",
+      "sha256": "57ab1c3224ac246a661310b8f708f6856fde61a436d0e7e73608ef4147eeb9b8",
+      "changes": [
+        "Port T input",
+        "Port T reads its pins (upstream reads 00h)",
+        "Preserve pad history across shift and restore; correct TMF1 source in one-shot mode."
+      ]
+    }
+  }
+}

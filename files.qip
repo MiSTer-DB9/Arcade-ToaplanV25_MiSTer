@@ -1,0 +1,17 @@
+# Quartus requires the nuV35 search paths outside the nested sound QIP.
+set_global_assignment -name VERILOG_MACRO "SYNTHESIS=1"
+set_global_assignment -name SEARCH_PATH rtl/vendor/nuv35/v35
+set_global_assignment -name SEARCH_PATH rtl/vendor/nuv35
+# ToaplanV25 sources and constraints; the four subsystem lists are also read by the test harness.
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/toaplanv25/toaplan_clock.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/toaplanv25/toaplan_host_cdc.sv
+set_global_assignment -name QIP_FILE rtl/toaplanv25.qip
+set_global_assignment -name QIP_FILE rtl/toaplanv25_sound.qip
+set_global_assignment -name QIP_FILE rtl/toaplanv25_audio.qip
+set_global_assignment -name QIP_FILE rtl/toaplanv25_sdram.qip
+set_global_assignment -name SYSTEMVERILOG_FILE ToaplanV25.sv
+set_global_assignment -name SDC_FILE ToaplanV25.sdc
+# Plain D registers on the SDRAM command and address outputs so each packs into its I/O register.
+set_instance_assignment -name ALLOW_SYNCH_CTRL_USAGE OFF -to *|o_SDRAM_*
+set_instance_assignment -name ALLOW_SYNCH_CTRL_USAGE OFF -to *|ikautil_sdram:ram|dq_out*
+set_instance_assignment -name ALLOW_SYNCH_CTRL_USAGE OFF -to *|ikautil_sdram:ram|dq_oe*
