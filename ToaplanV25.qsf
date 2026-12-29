@@ -9,6 +9,9 @@ set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
 set_global_assignment -name TIMEQUEST_MULTICORNER_ANALYSIS ON
 set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
 set_global_assignment -name SEED 1
+# [MiSTer-DB9 BEGIN] - DB9/SNAC8 support: seed 1 misses HDMI PLL setup by 0.032 ns with the joydb block
+set_global_assignment -name SEED 2
+# [MiSTer-DB9 END]
 set_global_assignment -name VERILOG_MACRO "MISTER_FB=1"
 set_global_assignment -name VERILOG_MACRO "TOAPLAN_M10K=1"
 source sys/sys.tcl
